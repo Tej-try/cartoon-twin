@@ -64,7 +64,7 @@ export function ResultsScreen() {
         })}
       </div>
       <ActionBar />
-      <ConsentPanel />
+      {/* <ConsentPanel /> */}
     </div>
   );
 }
