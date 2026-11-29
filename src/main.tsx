@@ -1,0 +1,10 @@
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./styles/theme.css";
+import { AppProvider } from "./state/AppContext";
+import { lazy, Suspense } from "react";
+import { AppShell } from "./components/layout/AppShell";
+const Validate = lazy(() => import("./components/dev/Validate"));
+const q = new URLSearchParams(location.search).get("dev");
+const Gallery = lazy(() => import("./Gallery"));
+createRoot(document.getElementById("root")!).render(<StrictMode>{q === "validate" ? <Suspense><Validate /></Suspense> : q === "gallery" ? <Suspense><Gallery /></Suspense> : <AppProvider><AppShell /></AppProvider>}</StrictMode>);

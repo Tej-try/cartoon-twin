@@ -1,0 +1,25 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&family=Zen+Maru+Gothic:wght@500&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-bg:#FFF0F6; --color-bg2:#FFE0ED; --color-pink:#FF8FB8; --color-strong:#F45F9A;
+  --color-baby:#FFD1E2; --color-lav:#E9DDFE; --color-cream:#FFFBFD; --color-ink:#633B53; --color-muted:#8A5F78;
+  --font-display:"Fredoka","Zen Maru Gothic",sans-serif; --font-body:"Nunito","Zen Maru Gothic",sans-serif;
+}
+html,body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body);overflow-x:clip}
+.deco{position:absolute;pointer-events:none;user-select:none}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+@keyframes fall{from{transform:translate3d(0,-10vh,0) rotate(0)}to{transform:translate3d(60px,110vh,0) rotate(540deg)}}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes rise{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:.9}100%{opacity:0;transform:translateY(-35vh) scale(1.1)}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-20px)}}
+.a-float{animation:float var(--d,6s) ease-in-out var(--l,0s) infinite}
+.a-fall{animation:fall var(--d,14s) linear var(--l,0s) infinite}
+.a-twinkle{animation:twinkle var(--d,3s) ease-in-out var(--l,0s) infinite}
+.a-rise{animation:rise var(--d,8s) ease-in var(--l,0s) infinite}
+.a-drift{animation:drift var(--d,40s) ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){[class*="a-"]{animation:none!important}}
+.user-reduced-motion [class*="a-"]{animation:none!important}
+:focus-visible{outline:3px solid var(--color-strong);outline-offset:3px}
+
+.ambient-paused [class*="a-"]{animation-play-state:paused!important}

@@ -1,0 +1,33 @@
+{
+  "shinchan": [
+    "/assets/characters/shinchan/ref-01.png",
+    "/assets/characters/shinchan/ref-02.jpg",
+    "/assets/characters/shinchan/ref-03.webp",
+    "/assets/characters/shinchan/ref-04.jpg",
+    "/assets/characters/shinchan/ref-05.jpg",
+    "/assets/characters/shinchan/ref-06.jpg",
+    "/assets/characters/shinchan/ref-07.jpeg",
+    "/assets/characters/shinchan/ref-08.jpeg",
+    "/assets/characters/shinchan/ref-09.webp",
+    "/assets/characters/shinchan/ref-10.jpeg"
+  ],
+  "doraemon": [
+    "/assets/characters/doraemon/ref-01.webp",
+    "/assets/characters/doraemon/ref-02.jpg",
+    "/assets/characters/doraemon/ref-03.jpg",
+    "/assets/characters/doraemon/ref-04.webp",
+    "/assets/characters/doraemon/ref-05.jpg",
+    "/assets/characters/doraemon/ref-06.jpg",
+    "/assets/characters/doraemon/ref-07.jpeg",
+    "/assets/characters/doraemon/ref-08.webp",
+    "/assets/characters/doraemon/ref-09.webp",
+    "/assets/characters/doraemon/ref-10.webp",
+    "/assets/characters/doraemon/ref-11.webp"
+  ],
+  "hattori": [
+    "/assets/characters/hattori/ref-01.jpg",
+    "/assets/characters/hattori/ref-02.webp",
+    "/assets/characters/hattori/ref-03.webp",
+    "/assets/characters/hattori/ref-05.jpeg"
+  ]
+}
