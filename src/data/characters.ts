@@ -12,10 +12,13 @@ export interface Character {
   color: string;
 }
 
+const getBase = () => (import.meta.env.BASE_URL ?? "/").replace(/\/$/, "");
+
 const getRefs = (id: string, fallbackExt = "jpg") => {
+  const base = getBase();
   const files = (CHARACTER_FILES as Record<string, string[]>)[id];
-  if (files && files.length > 0) return files;
-  return Array.from({ length: 6 }, (_, i) => `/assets/characters/${id}/ref-${String(i + 1).padStart(2, "0")}.${fallbackExt}`);
+  if (files && files.length > 0) return files.map((f) => `${base}${f}`);
+  return Array.from({ length: 6 }, (_, i) => `${base}/assets/characters/${id}/ref-${String(i + 1).padStart(2, "0")}.${fallbackExt}`);
 };
 
 export const CHARACTERS: Character[] = [
@@ -24,7 +27,7 @@ export const CHARACTERS: Character[] = [
     name: "Shinchan",
     japaneseName: "クレヨンしんちゃん",
     accentPhrase: "オラはにんきもの！ 🍑",
-    avatar: "/assets/characters/shinchan/ref-01.png",
+    avatar: `${getBase()}/assets/characters/shinchan/ref-01.png`,
     refs: getRefs("shinchan", "png"),
     color: "#F45F9A",
     description: "Cheeky, chaotic, carefree and impossible not to love.",
@@ -35,7 +38,7 @@ export const CHARACTERS: Character[] = [
     name: "Doraemon",
     japaneseName: "ドラえもん",
     accentPhrase: "タケコプター＆どこでもドア！ 🚪✨",
-    avatar: "/assets/characters/doraemon/ref-01.webp",
+    avatar: `${getBase()}/assets/characters/doraemon/ref-01.webp`,
     refs: getRefs("doraemon", "webp"),
     color: "#48CAE4",
     description: "Loyal, round and full of gadgets for every problem in the universe.",
@@ -46,7 +49,7 @@ export const CHARACTERS: Character[] = [
     name: "Ninja Hattori",
     japaneseName: "忍者ハットリくん",
     accentPhrase: "ニンニン！ 🍃💨",
-    avatar: "/assets/characters/hattori/ref-01.jpg",
+    avatar: `${getBase()}/assets/characters/hattori/ref-01.jpg`,
     refs: getRefs("hattori", "jpg"),
     color: "#5C6BC0",
     description: "Sneaky-fast, polite, devoted and always ready for an adventure.",

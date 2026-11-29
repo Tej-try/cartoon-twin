@@ -33,7 +33,8 @@ export function rank(frames: Float32Array[], refs: Record<string, Float32Array[]
     const adjusted = raw - (baselines[id] ?? 0);
 
     const c = CHARACTERS.find((char) => char.id === id);
-    const bestImage = c?.refs[best.idx] ?? `/assets/characters/${id}/ref-01.jpg`;
+    const base = (import.meta.env.BASE_URL ?? "/").replace(/\/$/, "");
+    const bestImage = c?.refs[best.idx] ?? `${base}/assets/characters/${id}/ref-01.jpg`;
     const characterName = getCharacterName(bestImage, id);
 
     return { id, raw, adjusted, perFrame: best.perFrame, bestImage, bestImageIndex: best.idx, characterName };

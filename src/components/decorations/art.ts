@@ -1,10 +1,12 @@
 // Main cartoon representations and decorative sticker poses (SVG data URIs / assets).
 
+const getBase = () => (import.meta.env.BASE_URL ?? "/").replace(/\/$/, "");
+
 // Main cartoon character images pointing to ref-01 from each character folder
 export const CHARACTER_MAIN_AVATARS: Record<string, string> = {
-  shinchan: "/assets/characters/shinchan/ref-01.png",
-  doraemon: "/assets/characters/doraemon/ref-01.webp",
-  hattori: "/assets/characters/hattori/ref-01.jpg",
+  shinchan: `${getBase()}/assets/characters/shinchan/ref-01.png`,
+  doraemon: `${getBase()}/assets/characters/doraemon/ref-01.webp`,
+  hattori: `${getBase()}/assets/characters/hattori/ref-01.jpg`,
 };
 
 export const art = (k: string): string => {

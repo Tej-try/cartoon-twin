@@ -1,10 +1,12 @@
 import type { FaceDetector } from "@mediapipe/tasks-vision";
 
+const getBase = () => (import.meta.env.BASE_URL ?? "/").replace(/\/$/, "");
+
 // Self-hosted in /public/models with CDN fallback
-const LOCAL_WASM = "/models/wasm";
+const LOCAL_WASM = `${getBase()}/models/wasm`;
 const CDN_WASM = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm";
 
-const LOCAL_MODEL = "/models/blaze_face_short_range.tflite";
+const LOCAL_MODEL = `${getBase()}/models/blaze_face_short_range.tflite`;
 const CDN_MODEL = "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite";
 
 let p: Promise<FaceDetector> | null = null;
